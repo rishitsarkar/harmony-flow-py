@@ -220,3 +220,8 @@ test_renders/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+
+# Allow static data assets in frontend/public
+!frontend/public/*.png
+!frontend/public/*.pgw
+!frontend/public/*.aux.xml
