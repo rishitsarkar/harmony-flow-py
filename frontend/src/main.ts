@@ -64,12 +64,12 @@ async function loadImageData(src: string, lon0 = 0): Promise<CurrentData> {
 }
 
 // Global state
-let currentData: Promise<CurrentData> = loadImageData('/oscar_currents_interim_2020-01-01_u_v.png');
+let currentData: Promise<CurrentData> = loadImageData(`${import.meta.env.BASE_URL}oscar_currents_interim_2020-01-01_u_v.png`);
 let currentCollection: CollectionConfig = OSCAR_COLLECTIONS.interim;
 let currentVariables: VariableConfig = VARIABLE_TYPES['u_v'];
 let forceApiMode = false; // Toggle to force using Harmony API instead of static files
 let currentDateStr = '2020-01-01'; // Tracks the currently displayed date
-const harmonyClient = new HarmonyClient('sit');
+const harmonyClient = new HarmonyClient('uat');
 
 // 2. Interpolation Math
 function bilinearInterpolation(
@@ -311,7 +311,7 @@ async function switchDate(dateStr: string): Promise<void> {
             console.log('Current data:', currentData);
         } else {
             // Try to load from local static files first (for development)
-            const staticUrl = `/oscar_currents_nrt_${dateStr}_${currentVariables.variables.join('_')}.png`;
+            const staticUrl = `${import.meta.env.BASE_URL}oscar_currents_nrt_${dateStr}_${currentVariables.variables.join('_')}.png`;
             
             try {
                 const response = await fetch(staticUrl, { method: 'HEAD' });
@@ -546,8 +546,6 @@ function buildControls(): void {
 }
 
 // 12. Time Navigator
-interface OscarMetadata { dates: string[] }
-
 interface URLSyncConfig {
     year?: number;
     month?: number;

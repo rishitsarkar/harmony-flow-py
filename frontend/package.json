@@ -15,5 +15,8 @@
   "dependencies": {
     "colormap": "^2.3.2",
     "ol": "^10.9.0"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-linux-x64-gnu": "^1.2.4"
   }
 }
